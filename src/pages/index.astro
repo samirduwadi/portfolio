@@ -46,7 +46,6 @@ const skills = [
 
   <section id="projects" class="wrap">
     <h2>Projects</h2>
-    <p class="how">I use AI coding tools when I build. I check the results against independent calculations before I publish them.</p>
     {projects.map(({ id, data: p }) => (
       <article class:list={['project', { featured: p.featured, diagram: !p.image }]}>
         <div class="visual">
