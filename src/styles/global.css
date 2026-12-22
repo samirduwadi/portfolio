@@ -44,8 +44,9 @@ h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 700; letter-spacing: -
 .text { margin-bottom: 1.5rem; } .text p { max-width: 65ch; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; } .links a { font-weight: 600; padding-block: .2rem; }
 
-.pipe { background: var(--wash); padding: 1.5rem; }
-.pipe ol { list-style: none; } .pipe li { position: relative; padding: 0 0 1.25rem 1.75rem; }
+.pipe { background: var(--wash); padding: 1.25rem; }
+.pipe figcaption { margin-bottom: 1.1rem; } .pipe figcaption strong { font-size: 1.1875rem; color: var(--ink); margin-bottom: .2rem; }
+.pipe ol { list-style: none; } .pipe li { position: relative; padding: 0 0 .85rem 1.75rem; } .pipe li:last-child { padding-bottom: 0; }
 .pipe li::before { content: ''; position: absolute; left: 0; top: .4rem; width: 13px; height: 13px; border-radius: 50%; background: var(--teal); }
 .pipe li:not(:last-child)::after { content: ''; position: absolute; left: 5.5px; top: 1.2rem; bottom: -.4rem; width: 2px; background: var(--teal); }
 .pipe strong { display: block; line-height: 1.4; } .pipe span, .pipe figcaption { font-size: 1.0625rem; line-height: 1.4; color: #43526b; }
@@ -65,8 +66,8 @@ footer { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 2rem 3r
   .diagram .text { display: grid; grid-template-columns: 17rem 1fr; gap: 2rem; }
   .project:not(.featured):not(.diagram) { display: grid; grid-template-columns: 2fr 3fr; gap: 2.5rem; align-items: center; }
   .project:not(.featured):not(.diagram) .text { margin-bottom: 0; } .project:not(.featured):not(.diagram) .text > div { margin-top: .75rem; }
-  .pipe { padding: 2rem; } .pipe ol { display: grid; grid-template-columns: repeat(6, 1fr); }
-  .pipe li { padding: 1.75rem 1rem 1.25rem 0; } .pipe li::before { top: 0; }
+  .pipe { padding: 2rem; } .pipe ol { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .pipe li, .pipe li:last-child { padding: 1.75rem 1.25rem 0 0; } .pipe li::before { top: 0; }
   .pipe li:not(:last-child)::after { left: 13px; right: 0; top: 5.5px; bottom: auto; width: auto; height: 2px; }
 }
 @media (max-width: 480px) { .who { gap: 1rem; } .who img { width: 84px; height: 84px; } .top { position: relative; } .top .btn { position: absolute; right: 0; top: 1rem; padding: .35rem .9rem; font-size: 1rem; } }

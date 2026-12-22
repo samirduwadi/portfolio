@@ -1,14 +1,13 @@
 ---
 const steps = [
-  ['Public sources', 'Several, and they overlap'],
-  ['Fetch', 'After the market closes'],
-  ['Validate', 'Bad rows go to a rejects file with a reason'],
-  ['Merge', 'By source priority'],
-  ['Check', 'Against reported market totals'],
-  ['Publish', 'To Backblaze B2 and MotherDuck'],
+  ['Collect', 'From several public sources'],
+  ['Clean', 'Broken rows are set aside'],
+  ['Combine', 'The most trusted source wins'],
+  ['Check', 'Against reported totals'],
+  ['Publish', 'To an online database'],
 ];
 ---
 <figure class="pipe">
+  <figcaption><strong>How the data is collected and checked every day</strong>Runs after the market closes.</figcaption>
   <ol>{steps.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}</ol>
-  <figcaption>GitHub Actions runs this every day.</figcaption>
 </figure>
