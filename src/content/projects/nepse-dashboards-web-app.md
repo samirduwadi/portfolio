@@ -1,6 +1,7 @@
 ---
 title: NEPSE Dashboards web app
 summary: A web app where you query stock market data in SQL and turn the results into dashboards.
+intro: "Write a query, make a chart and build a dashboard, all in the browser with nothing to install. Twelve ready-made templates cover the market, single stocks, dividends and more."
 date: October 2026
 tools: React, TypeScript, Vite, SQL, DuckDB in the browser, ECharts, Vercel
 image: ../../assets/web_app_dashboard.jpg

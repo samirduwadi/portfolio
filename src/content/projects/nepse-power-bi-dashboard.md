@@ -1,6 +1,7 @@
 ---
 title: NEPSE Power BI Dashboard
 summary: A 4-page Power BI report on 10 years of Nepal Stock Exchange data.
+intro: "Pick any trading day and see what the market did, which sectors led and how one stock compared. While checking the numbers, I found and corrected a false 16.85% one-day price fall caused by a bonus share issue."
 date: December 2026
 tools: Power BI, DAX, Power Query
 image: ../../assets/1_market_overview.jpg

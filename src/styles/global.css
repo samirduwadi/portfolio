@@ -41,7 +41,7 @@ h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 700; letter-spacing: -
 .text > div { margin-top: .35rem; }
 .project .text > div > * + * { margin-top: .5rem; }
 .shot { display: block; border: 1px solid var(--rule); } .shot:hover { border-color: var(--teal); }
-.text { margin-top: 1.25rem; }
+.text { margin-bottom: 1.5rem; } .text p { max-width: 65ch; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; } .links a { font-weight: 600; padding-block: .2rem; }
 
 .pipe { background: var(--wash); padding: 1.5rem; }
@@ -63,8 +63,8 @@ footer { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 2rem 3r
   .row { grid-template-columns: 17rem 1fr; }
   .featured .text { display: grid; grid-template-columns: 17rem 1fr; gap: 2rem; }
   .diagram .text { display: grid; grid-template-columns: 17rem 1fr; gap: 2rem; }
-  .project:not(.featured):not(.diagram) { display: grid; grid-template-columns: 3fr 2fr; gap: 2.5rem; align-items: center; }
-  .project:not(.featured):not(.diagram) .text { margin-top: 0; } .project:not(.featured):not(.diagram) .text > div { margin-top: .75rem; }
+  .project:not(.featured):not(.diagram) { display: grid; grid-template-columns: 2fr 3fr; gap: 2.5rem; align-items: center; }
+  .project:not(.featured):not(.diagram) .text { margin-bottom: 0; } .project:not(.featured):not(.diagram) .text > div { margin-top: .75rem; }
   .pipe { padding: 2rem; } .pipe ol { display: grid; grid-template-columns: repeat(6, 1fr); }
   .pipe li { padding: 1.75rem 1rem 1.25rem 0; } .pipe li::before { top: 0; }
   .pipe li:not(:last-child)::after { left: 13px; right: 0; top: 5.5px; bottom: auto; width: auto; height: 2px; }

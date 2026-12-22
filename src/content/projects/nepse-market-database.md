@@ -1,6 +1,7 @@
 ---
 title: NEPSE Market Database
 summary: A data pipeline that collects, checks and publishes Nepal Stock Exchange data after every trading day.
+intro: "It holds every trade since May 2014, more than 100 million of them, and daily prices back to 1995. A day is marked complete only when its totals match at least two independently reported figures."
 date: Started September 2026, ongoing
 tools: Python, Polars, DuckDB, Parquet, MotherDuck, Backblaze B2, GitHub Actions, pytest
 code: https://github.com/samirduwadi/Nepse-DB

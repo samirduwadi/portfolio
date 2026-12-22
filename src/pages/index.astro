@@ -48,15 +48,11 @@ const skills = [
     <h2>Projects</h2>
     {projects.map(({ id, data: p }) => (
       <article class:list={['project', { featured: p.featured, diagram: !p.image }]}>
-        <div class="visual">
-          {p.image
-            ? <Shot image={p.image} alt={p.imageAlt ?? ''} small={!p.featured} eager={p.featured} />
-            : <Pipeline />}
-        </div>
         <div class="text">
           <h3><a href={`/projects/${id}/`}>{p.title}</a></h3>
           <div>
             <p>{p.summary}</p>
+            <p>{p.intro}</p>
             <p class="tools">{p.tools}</p>
             <p class="links">
               <a href={`/projects/${id}/`}>Read about this project</a>
@@ -65,6 +61,11 @@ const skills = [
             </p>
             {p.liveNote && <p class="tools">{p.liveNote}</p>}
           </div>
+        </div>
+        <div class="visual">
+          {p.image
+            ? <Shot image={p.image} alt={p.imageAlt ?? ''} small={!p.featured} eager={p.featured} />
+            : <Pipeline />}
         </div>
       </article>
     ))}

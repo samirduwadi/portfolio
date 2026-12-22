@@ -7,6 +7,7 @@ const projects = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
+    intro: z.string(),               // two extra lines on the home page
     date: z.string(),
     tools: z.string(),
     image: image().optional(),       // leave out to show the pipeline diagram
