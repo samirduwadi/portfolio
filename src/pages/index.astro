@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import Pipeline from '../components/Pipeline.astro';
+import Shot from '../components/Shot.astro';
+import photo from '../assets/samir.jpg';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const hasCV = existsSync('public/Samir_Duwadi_CV.pdf');
+
+const jobs = [
+  { company: '108 Capital', place: 'Singapore (remote)', roles: [['Quantitative Research Analyst', 'Jan 2024 to Jul 2026']], points: [
+    'Moved on-chain data from a source with a delay of over 5 minutes to streaming at about 400 milliseconds, after comparing four vendors.',
+    'Ran more than 10 live dashboards and Discord alerts used by traders and analysts.',
+    'Built a set of more than 1 million labelled wallets and automated the tracking of over 5,000 of them on Ethereum and Base.'] },
+  { company: 'MiQ Digital', place: 'Bengaluru, India', roles: [['Data and Analytics Analyst', 'Jul 2023 to Jan 2024'], ['Data and Analytics Intern', 'Jul 2022 to Jul 2023']], points: [
+    "Automated audience setup for US political campaigns, which freed roughly two analysts' worth of time.",
+    'Built the data pipeline behind a live Tableau dashboard of campaign results.',
+    'Measured store visits and conversions for restaurant and car dealer clients.'] },
+];
+const skills = [
+  ['Analysis and BI', 'SQL, Python (pandas, Polars, NumPy), Power BI (DAX, Power Query), Tableau, Excel, Metabase'],
+  ['Data engineering', 'PySpark, Databricks, ClickHouse, PostgreSQL, DuckDB, BigQuery, GitHub Actions'],
+  ['Statistics and machine learning', 'scikit-learn, clustering, Hidden Markov Models, NLP (FinBERT)'],
+  ['Blockchain data', 'Ethereum, Base and Solana data, Dune, Goldsky'],
+];
+---
+<Base>
+  <section class="intro wrap">
+    <div class="who">
+      <Image src={photo} alt="Samir Duwadi" width={112} height={112} densities={[1, 2]} loading="eager" />
+      <h1>Samir Duwadi</h1>
+    </div>
+    <p class="role">Data analyst working in SQL, Python and Power BI</p>
+    <p class="summary">I have 4 years of experience in crypto market research at 108 Capital and advertising analytics at MiQ Digital. I build data pipelines, check that the numbers are right, and turn them into dashboards people can use.</p>
+    <p class="where">Abu Dhabi, UAE. Open to roles across the UAE and remote. Available immediately.</p>
+    <div class="actions">
+      {hasCV && <a class="btn" href="/Samir_Duwadi_CV.pdf" download>Download CV</a>}
+      <a class:list={['btn', { line: hasCV }]} href="mailto:samir.duwadi0@gmail.com">Email</a>
+      <a class="btn line" href="https://www.linkedin.com/in/samirduwadi">LinkedIn</a>
+      <a class="btn line" href="https://github.com/samirduwadi">GitHub</a>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <p class="how">I use AI coding tools when I build. I check the results against independent calculations before I publish them.</p>
+    {projects.map(({ id, data: p }) => (
+      <article class:list={['project', { featured: p.featured, diagram: !p.image }]}>
+        <div class="visual">
+          {p.image
+            ? <Shot image={p.image} alt={p.imageAlt ?? ''} small={!p.featured} eager={p.featured} />
+            : <Pipeline />}
+        </div>
+        <div class="text">
+          <h3><a href={`/projects/${id}/`}>{p.title}</a></h3>
+          <div>
+            <p>{p.summary}</p>
+            <p class="tools">{p.tools}</p>
+            <p class="links">
+              <a href={`/projects/${id}/`}>Read about this project</a>
+              {p.live && <a href={p.live}>Open the live app</a>}
+              {p.code && <a href={p.code}>Code on GitHub</a>}
+            </p>
+            {p.liveNote && <p class="tools">{p.liveNote}</p>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section id="experience" class="wrap">
+    <h2>Experience</h2>
+    {jobs.map((j) => (
+      <article class="row">
+        <div><h3>{j.company}</h3><p class="tools">{j.place}</p></div>
+        <div>
+          {j.roles.map(([r, d]) => <p class="job"><strong>{r}</strong><span>{d}</span></p>)}
+          <ul>{j.points.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section id="skills" class="wrap">
+    <h2>Skills</h2>
+    <dl>{skills.map(([k, v]) => <div class="row"><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+
+  <section id="education" class="wrap">
+    <h2>Education</h2>
+    <p class="edu">B.Tech in Computer Science and Engineering, KIIT, India, 2019 to 2023. CGPA 9.43 out of 10. Study in India scholarship, awarded by the Government of India.</p>
+  </section>
+</Base>

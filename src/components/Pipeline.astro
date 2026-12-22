@@ -1,0 +1,14 @@
+---
+const steps = [
+  ['Public sources', 'Several, and they overlap'],
+  ['Fetch', 'After the market closes'],
+  ['Validate', 'Bad rows go to a rejects file with a reason'],
+  ['Merge', 'By source priority'],
+  ['Check', 'Against reported market totals'],
+  ['Publish', 'To Backblaze B2 and MotherDuck'],
+];
+---
+<figure class="pipe">
+  <ol>{steps.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}</ol>
+  <figcaption>GitHub Actions runs this every day.</figcaption>
+</figure>

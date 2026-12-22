@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import Shot from '../../components/Shot.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({ params: { slug: project.id }, props: { project, next: all[(i + 1) % all.length] } }));
+}
+const { project, next } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+---
+<Base title={`${p.title} | Samir Duwadi`} description={p.summary}>
+  <article class="wrap detail">
+    <h1>{p.title}</h1>
+    <p class="role">{p.summary}</p>
+    <div class="visual">{p.image ? <Shot image={p.image} alt={p.imageAlt ?? ''} eager /> : <Pipeline />}</div>
+    <dl class="facts">
+      <div><dt>Tools</dt><dd>{p.tools}</dd></div>
+      <div><dt>Date</dt><dd>{p.date}</dd></div>
+      <div><dt>Links</dt><dd class="links">
+        {p.live && <a href={p.live}>Open the live app</a>}
+        {p.code && <a href={p.code}>{p.featured ? 'Code and download on GitHub' : 'Code on GitHub'}</a>}
+        {p.liveNote && <span>{p.liveNote}</span>}
+      </dd></div>
+    </dl>
+    <div class="prose"><Content /></div>
+    {p.gallery.length > 0 && <section class="gallery" aria-label="More screenshots">
+      {p.gallery.map((g) => <figure><Shot image={g.image} alt={g.alt} /><figcaption>{g.caption}</figcaption></figure>)}
+    </section>}
+    <p class="next">Next project: <a href={`/projects/${next.id}/`}>{next.data.title}</a></p>
+  </article>
+</Base>

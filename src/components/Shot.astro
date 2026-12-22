@@ -1,0 +1,8 @@
+---
+// A screenshot that opens at full size when clicked.
+import { Image } from 'astro:assets';
+const { image, alt, small = false, eager = false } = Astro.props;
+---
+<a class="shot" href={image.src} aria-label={`${alt} Opens full size.`}>
+  <Image src={image} alt={alt} widths={[480, 800, 1100, image.width]} sizes={small ? '(min-width: 1180px) 660px, 94vw' : '(min-width: 1180px) 1100px, 94vw'} quality={88} loading={eager ? 'eager' : 'lazy'} />
+</a>

@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/global.css';
+import { existsSync } from 'node:fs';
+const { title = 'Samir Duwadi | Data Analyst in the UAE',
+  description = 'Data analyst in Abu Dhabi with 4 years of experience in SQL, Python and Power BI. See projects, experience and CV.' } = Astro.props;
+// The CV button appears by itself once this file is added.
+const hasCV = existsSync('public/Samir_Duwadi_CV.pdf');
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Samir Duwadi', jobTitle: 'Data Analyst',
+  url: 'https://samirduwadi.com.np', sameAs: ['https://www.linkedin.com/in/samirduwadi', 'https://github.com/samirduwadi'] };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+  <meta property="og:image" content={new URL('/share.png', Astro.site)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="/">Samir Duwadi</a>
+    <nav aria-label="Main">
+      <a href="/#projects">Projects</a><a href="/#experience">Experience</a><a href="/#skills">Skills</a>
+      {hasCV && <a class="btn small" href="/Samir_Duwadi_CV.pdf" download>Download CV</a>}
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="wrap">
+    <a href="mailto:samir.duwadi0@gmail.com">samir.duwadi0@gmail.com</a>
+    <a href="https://www.linkedin.com/in/samirduwadi">LinkedIn</a>
+    <a href="https://github.com/samirduwadi">GitHub</a>
+  </footer>
+</body>
+</html>
